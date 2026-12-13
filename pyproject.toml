@@ -7,9 +7,9 @@ dependencies = ["cohort-platform==1.0.0"]
 [tool.uv]
 package = false
 
-# Pinned commit; switch to the release wheel URL once a release is tagged.
+# Released wheel; its hash is recorded in uv.lock.
 [tool.uv.sources]
-cohort-platform = { git = "https://github.com/JanardhanAIConsultant/platform", rev = "1cd6b29413dea4a69fb6e1acbb442af21ba0eb53", subdirectory = "packages/cohort_platform" }
+cohort-platform = { url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v1.0.0/cohort_platform-1.0.0-py3-none-any.whl" }
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
