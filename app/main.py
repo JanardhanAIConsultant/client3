@@ -1,20 +1,27 @@
-import os
-import sys
+"""client3's deployment of the Cohort platform. Add client behaviour here."""
+
 import tomllib
 from pathlib import Path
 
-import httpx
-from cohort_platform import Client
+from cohort_platform import Settings, create_app
+from fastapi import APIRouter, FastAPI
 
-CONFIG = Path(__file__).parent.parent / "config" / "settings.toml"
+ROOT = Path(__file__).parent.parent
+CONFIG = tomllib.loads((ROOT / "config" / "settings.toml").read_text())
+WEB = ROOT / "web" / "dist"
 
-
-def ask(text: str, transport: httpx.BaseTransport | None = None) -> str:
-    settings = tomllib.loads(CONFIG.read_text())
-    token = os.environ["COHORT_TOKEN"]
-    with Client(settings["api_url"], token, transport=transport) as client:
-        return client.run(text).output
+# Routes added here require a valid token, like the platform's own.
+router = APIRouter(prefix="/api/client")
 
 
-if __name__ == "__main__":
-    print(ask(" ".join(sys.argv[1:]) or "hello"))
+@router.get("/info")
+def info() -> dict[str, str]:
+    return {"client": CONFIG["name"]}
+
+
+def create(settings: Settings | None = None) -> FastAPI:
+    settings = settings or Settings()
+    if not settings.static_dir and WEB.is_dir():
+        settings.static_dir = str(WEB)
+    # To change what a request does, pass respond=your_function (text in, reply out).
+    return create_app(settings, routers=[router])

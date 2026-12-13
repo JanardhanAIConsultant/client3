@@ -1,3 +1,2 @@
-# Non-secret settings. The API token comes from the COHORT_TOKEN environment variable.
-tenant = "client3"
-api_url = "http://127.0.0.1:8000"
+# Non-secret client settings. Tokens and keys come from COHORT_* environment variables.
+name = "client3"
