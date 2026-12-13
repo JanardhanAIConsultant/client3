@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@cohort/ui": "https://github.com/JanardhanAIConsultant/platform/releases/download/v2.0.0/cohort-ui-2.0.0.tgz",
+    "@cohort/ui": "file:../platform/ui",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

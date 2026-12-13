@@ -2,14 +2,14 @@
 name = "client3-app"
 version = "0.2.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["cohort-platform==2.0.0", "uvicorn[standard]>=0.30"]
+dependencies = ["cohort-platform", "uvicorn[standard]>=0.30"]
 
 [tool.uv]
 package = false
 
-# Released wheel; its hash is recorded in uv.lock.
+# Read-only copy of the platform source; see platform/README.md.
 [tool.uv.sources]
-cohort-platform = { url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v2.0.0/cohort_platform-2.0.0-py3-none-any.whl" }
+cohort-platform = { path = "platform/python", editable = true }
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
@@ -18,6 +18,7 @@ dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
 pythonpath = ["."]
 
 [tool.ruff]
+extend-exclude = ["platform"]
 line-length = 100
 
 [tool.ruff.lint]

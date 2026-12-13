@@ -110,7 +110,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cohort-platform", url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v2.0.0/cohort_platform-2.0.0-py3-none-any.whl" },
+    { name = "cohort-platform", editable = "platform/python" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.30" },
 ]
 
@@ -124,7 +124,7 @@ dev = [
 [[package]]
 name = "cohort-platform"
 version = "2.0.0"
-source = { url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v2.0.0/cohort_platform-2.0.0-py3-none-any.whl" }
+source = { editable = "platform/python" }
 dependencies = [
     { name = "fastapi" },
     { name = "langchain-core" },
@@ -132,9 +132,6 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "sqlalchemy" },
-]
-wheels = [
-    { url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v2.0.0/cohort_platform-2.0.0-py3-none-any.whl", hash = "sha256:1280a1701dc85e4831377b7c57bc873a39ac948e77637365e3a67fd0ad4f1e4f" },
 ]
 
 [package.metadata]
