@@ -35,13 +35,16 @@ You need [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and
 
 ## Run
 
-`COHORT_API_TOKENS` maps each access token to a name, as JSON. With none set, every request is
-rejected.
+`COHORT_API_TOKENS` maps each access token to a name, as JSON. With none set, every API request is
+rejected (`/health` and the page itself still load).
 
     # bash
-    COHORT_API_TOKENS='{"dev-token":"client3"}' uv run uvicorn app.main:create --factory
+    export COHORT_API_TOKENS='{"dev-token":"client3"}'
+    uv run uvicorn app.main:create --factory
+
     # PowerShell
-    $env:COHORT_API_TOKENS='{"dev-token":"client3"}'; uv run uvicorn app.main:create --factory
+    $env:COHORT_API_TOKENS='{"dev-token":"client3"}'
+    uv run uvicorn app.main:create --factory
 
 Open http://127.0.0.1:8000, enter `dev-token` and send a message. You get `echo: <message>` back
 until a model provider is configured. `dev-token` is for local use only.
@@ -68,18 +71,26 @@ For a real model, use `cohort-platform[openai]` in `pyproject.toml`. For Postgre
 
 ## Docker
 
+Set `COHORT_API_TOKENS` in the same terminal first, as under Run.
+
     docker build -f config/Dockerfile -t client3 .
     docker run -p 8000:8000 -e COHORT_API_TOKENS -v client3-data:/data client3
 
 ## Upgrade or roll back the platform
 
-Replace the copy with a released version, from this repository's folder:
+Replace the copy with a released version, from this repository's folder. Put the version
+you want in place of `vX.Y.Z`. If a clone says the folder already exists, carry on: the
+tool folder is updated by the `pull`, and a release folder is named after its version.
 
-    git clone --depth 1 https://github.com/JanardhanAIConsultant/platform ../tool
-    git clone --depth 1 --branch vX.Y.Z https://github.com/JanardhanAIConsultant/platform ../release
-    python ../tool/scripts/sync_platform.py ../release .
+    git clone https://github.com/JanardhanAIConsultant/platform ../platform-tool
+    git -C ../platform-tool pull
+    git clone --depth 1 --branch vX.Y.Z https://github.com/JanardhanAIConsultant/platform ../platform-vX.Y.Z
+    uv run python ../platform-tool/scripts/sync_platform.py ../platform-vX.Y.Z .
     uv lock
-    cd web && npm install && npm run build
+    cd web
+    npm install
+    npm run build
+    cd ..
 
 Run the tests and commit the changes in a pull request. To roll back, revert that commit.
 
