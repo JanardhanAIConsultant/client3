@@ -1,19 +1,20 @@
 # client3
 
 The client3 application. It runs the shared Cohort platform itself, with its own database, keys
-and settings. The platform arrives as two released packages, and its source is never copied here.
+and settings. The platform source is copied into this repository, read-only.
 
-| Package | Contains | Pinned in |
+| Folder | Contents | Edit? |
 |---|---|---|
-| `cohort-platform` | API, authentication, workflow, storage | `pyproject.toml`, `uv.lock` |
-| `@cohort/ui` | React screen | `web/package.json`, `web/package-lock.json` |
+| `platform/python` | API, authentication, workflow, storage | No |
+| `platform/ui` | React screen | No |
+| `app/`, `web/`, `config/` | client3's own code and settings | Yes |
 
 ## How it works
 
 ![Animated diagram of the release, request and pull request flows](docs/how-it-works.svg)
 
-1. **Release:** the platform team tags a version, and both packages are attached to a GitHub
-   release. This repository pins them.
+1. **Release:** the platform team tags a version, and its source is copied into `platform/`
+   through a pull request.
 2. **Run:** the browser calls this client's app. The platform inside it checks the token, runs
    the workflow and saves the result in this client's database.
 3. **Change:** each pull request runs CI and the AI Reviewer. A person decides and merges.
@@ -72,16 +73,19 @@ For a real model, use `cohort-platform[openai]` in `pyproject.toml`. For Postgre
 
 ## Upgrade or roll back the platform
 
-Change the version in both release URLs (`pyproject.toml` and `web/package.json`) and in the
-`cohort-platform==` line. Then:
+Replace the copy with a released version, from this repository's folder:
 
+    git clone --depth 1 https://github.com/JanardhanAIConsultant/platform ../tool
+    git clone --depth 1 --branch vX.Y.Z https://github.com/JanardhanAIConsultant/platform ../release
+    python ../tool/scripts/sync_platform.py ../release .
     uv lock
     cd web && npm install && npm run build
 
-Run the tests and commit the changed files in a pull request. To roll back, revert that commit.
+Run the tests and commit the changes in a pull request. To roll back, revert that commit.
 
 ## Rules
 
+- Never edit `platform/`; CI compares it with the release and fails on any change.
 - Import only from `cohort_platform` and `@cohort/ui`, never internal modules.
 - Never commit tokens or keys. This repository is public.
 - The AI Reviewer needs the `GROQ_API_KEY` repository secret. Its verdict is advice only.

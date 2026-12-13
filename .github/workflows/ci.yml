@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: platform/ matches the released source
+        run: |
+          repo=https://github.com/JanardhanAIConsultant/platform
+          git clone -q --depth 1 "$repo" ../tool
+          git clone -q --depth 1 --branch "$(cat platform/VERSION)" "$repo" ../release
+          python3 ../tool/scripts/sync_platform.py ../release . --check
       - uses: astral-sh/setup-uv@v6
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
