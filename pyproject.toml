@@ -1,0 +1,24 @@
+[project]
+name = "client3-app"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["cohort-platform==1.0.0"]
+
+[tool.uv]
+package = false
+
+# Pinned commit; switch to the release wheel URL once a release is tagged.
+[tool.uv.sources]
+cohort-platform = { git = "https://github.com/JanardhanAIConsultant/platform", rev = "1cd6b29413dea4a69fb6e1acbb442af21ba0eb53", subdirectory = "packages/cohort_platform" }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
