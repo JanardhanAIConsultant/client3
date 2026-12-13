@@ -48,7 +48,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "cohort-platform", git = "https://github.com/JanardhanAIConsultant/platform?subdirectory=packages%2Fcohort_platform&rev=1cd6b29413dea4a69fb6e1acbb442af21ba0eb53" }]
+requires-dist = [{ name = "cohort-platform", url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v1.0.0/cohort_platform-1.0.0-py3-none-any.whl" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -59,10 +59,19 @@ dev = [
 [[package]]
 name = "cohort-platform"
 version = "1.0.0"
-source = { git = "https://github.com/JanardhanAIConsultant/platform?subdirectory=packages%2Fcohort_platform&rev=1cd6b29413dea4a69fb6e1acbb442af21ba0eb53#1cd6b29413dea4a69fb6e1acbb442af21ba0eb53" }
+source = { url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v1.0.0/cohort_platform-1.0.0-py3-none-any.whl" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
+]
+wheels = [
+    { url = "https://github.com/JanardhanAIConsultant/platform/releases/download/v1.0.0/cohort_platform-1.0.0-py3-none-any.whl", hash = "sha256:bcc2a13c866efe336a4058b64367ec25e2bac7e91da6724783d00ffa69b359ee" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.27" },
+    { name = "pydantic", specifier = ">=2" },
 ]
 
 [[package]]
